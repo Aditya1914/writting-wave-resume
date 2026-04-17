@@ -1,0 +1,47 @@
+---
+description: Code style and UI conventions for this portfolio
+globs: "src/**/*.{tsx,ts,css}"
+alwaysApply: false
+---
+
+# Code Style & UI Rules
+
+## Component Patterns
+
+- Functional components with named exports (`export const Hero = () => { ... }`)
+- Pages use default exports (`export default Index`)
+- No class components, no HOCs
+- Framer Motion for all scroll-triggered animations; always set `viewport={{ once: true }}`
+- `useIsMobile()` hook for responsive logic (768px breakpoint)
+
+## Styling
+
+- Tailwind utility classes first; custom CSS classes only in `src/index.css` `@layer components`
+- Use the design system: `glass-card`, `neuro-card`, `btn-sleek-primary`, `gradient-text`
+- Colors via CSS variables only — never hardcode hex/rgb values
+- Keep text compact: headings `text-xl sm:text-2xl`, body `text-xs sm:text-sm`
+- Borders use `border-border/20` or `border-white/10` patterns
+
+## Theme
+
+- Monochrome (black/white). No colored accents except tech stack category dots
+- Theme toggle lives in Navigation.tsx; state managed by ThemeProvider
+- Both `.light` and `.dark` class vars defined in `index.css`
+- Test changes in both themes
+
+## When Adding shadcn/ui Components
+
+Most UI components were removed to reduce bloat. To add one back:
+
+```bash
+npx shadcn-ui@latest add dialog
+```
+
+This respects `components.json` and places it in `src/components/ui/`. Then install any new peer deps.
+
+## Accessibility
+
+- All interactive elements need `aria-label`
+- Skip-to-content link exists in Index.tsx
+- Semantic HTML: `<main>`, `<section>`, `<footer>`, `<nav>`
+- `role` attributes on navigation and footer

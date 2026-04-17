@@ -1,81 +1,165 @@
 # R Aditya Subramanyam - Portfolio
 
-A modern, responsive portfolio website built with React, TypeScript, Vite, and Tailwind CSS.
+A modern, responsive portfolio website built with React, TypeScript, Vite, and Tailwind CSS. Features a dark/light theme, interactive canvas animations, and a polished neumorphic design system.
 
-## About
+## Live Demo
 
-This portfolio showcases my skills, projects, and professional experience as a software developer. The site features a clean, modern design with interactive elements and animations.
+[writting-wave-resume.vercel.app](https://writting-wave-resume.vercel.app/)
 
 ## Features
 
-- Responsive design for all devices
-- Interactive UI with modern animations
-- Project showcase with filtering capabilities
-- Tech stack visualization
-- Contact form
-- Dark mode support
+- **Responsive design** - Mobile-first approach with touch-optimized interactions
+- **Dark / Light theme** - Toggle between themes with smooth transitions
+- **Interactive canvas backgrounds** - Neural network grid in Projects, breathing grid in Profiles
+- **Typing animation** - Character-by-character hero text with cycling designations
+- **Project filtering** - Filter projects by category (Frontend, Full Stack, Mobile, Blockchain)
+- **Tech stack carousel** - Animated display of technologies by category
+- **Contact form** - Send messages directly via email
+- **Smooth scrolling** - Custom eased scroll with active section tracking
+- **Accessibility** - Skip-to-content, ARIA labels, keyboard navigation, semantic HTML
 
-## Technologies Used
+## Tech Stack
 
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- Framer Motion
-- Shadcn UI Components
+| Category | Technologies |
+|----------|-------------|
+| **Framework** | React 18, TypeScript |
+| **Build** | Vite 5 (SWC) |
+| **Styling** | Tailwind CSS 3, CSS Variables, Custom Design System |
+| **Components** | shadcn/ui (Radix Primitives) |
+| **Animation** | Framer Motion, Canvas API |
+| **Routing** | React Router v6 |
+| **Icons** | Lucide React, React Icons, Phosphor React |
+| **Forms** | React Hook Form, Zod |
+| **Linting** | ESLint 9, TypeScript-ESLint |
 
-## Development
+## Prerequisites
 
-### Prerequisites
+- **Node.js** >= 18 (recommended: 20 LTS)
+- **npm** >= 9 (comes with Node.js)
 
-- Node.js (v16+)
-- npm or yarn
-
-### Installation
+If you use [nvm](https://github.com/nvm-sh/nvm):
 
 ```bash
-# Clone the repository
-git clone <repository-url>
+nvm install    # reads .nvmrc and installs Node 20
+nvm use        # switches to Node 20
+```
 
-# Navigate to the project directory
-cd portfolio-website
+## Getting Started
 
-# Install dependencies
+```bash
+# 1. Clone the repository
+git clone https://github.com/Aditya1914/writting-wave-resume.git
+cd writting-wave-resume
+
+# 2. Install dependencies
 npm install
-```
 
-### Running Locally
-
-```bash
-# Start the development server
+# 3. Start the development server (runs on http://localhost:8080)
 npm run dev
+
+# 4. Open in your browser
+#    http://localhost:8080
 ```
 
-The site will be available at https://writting-wave-resume.vercel.app/
+## Available Scripts
 
-### Building for Production
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start Vite dev server on port 8080 with HMR |
+| `npm run build` | Production build to `dist/` |
+| `npm run build:dev` | Development build (unminified, with source maps) |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint across the project |
 
-```bash
-# Build the project
-npm run build
+## Project Structure
 
-# Preview the production build
-npm run preview
 ```
+├── public/                  # Static assets (favicon, robots.txt)
+├── src/
+│   ├── assets/              # Images and media
+│   ├── components/
+│   │   ├── ui/              # shadcn/ui primitives (button, card, dialog, etc.)
+│   │   ├── Hero.tsx         # Hero section with typing animation
+│   │   ├── Navigation.tsx   # Sticky nav with theme toggle
+│   │   ├── TechStack.tsx    # Tech categories with carousel
+│   │   ├── TechCarousel.tsx # Animated tech badge carousel
+│   │   ├── Projects.tsx     # Project grid with filtering & canvas bg
+│   │   ├── SideProjects.tsx # Shopify side project section
+│   │   ├── Profiles.tsx     # LeetCode, GitHub, LinkedIn profiles
+│   │   ├── Contact.tsx      # Contact form + info
+│   │   ├── ThemeProvider.tsx # Dark/light theme context
+│   │   ├── TypingAnimation.tsx
+│   │   └── CyclingText.tsx
+│   ├── hooks/               # Custom hooks (useIsMobile, useToast)
+│   ├── lib/                 # Utilities (cn helper)
+│   ├── pages/
+│   │   ├── Index.tsx        # Main landing page
+│   │   └── NotFound.tsx     # 404 page
+│   ├── App.tsx              # Root component with providers
+│   ├── main.tsx             # Entry point
+│   └── index.css            # Design system (Tailwind + CSS variables)
+├── index.html               # SPA shell with meta tags
+├── package.json
+├── tailwind.config.ts
+├── vite.config.ts
+├── tsconfig.json
+└── .nvmrc                   # Node version (20)
+```
+
+## Dependencies
+
+### Runtime
+
+| Package | Purpose |
+|---------|---------|
+| `react`, `react-dom` | UI framework |
+| `react-router-dom` | Client-side routing |
+| `framer-motion` | Animations and transitions |
+| `tailwind-merge`, `clsx`, `class-variance-authority` | Utility class management |
+| `lucide-react`, `react-icons`, `phosphor-react` | Icons |
+| `sonner`, `@radix-ui/react-toast` | Toast notifications |
+| `react-hook-form`, `@hookform/resolvers`, `zod` | Form handling and validation |
+| `embla-carousel-react` | Carousel component |
+| `tailwindcss-animate` | Tailwind animation utilities |
+| `@radix-ui/*` | Accessible UI primitives (shadcn/ui) |
+
+### Dev
+
+| Package | Purpose |
+|---------|---------|
+| `vite`, `@vitejs/plugin-react-swc` | Build tool with SWC transpiler |
+| `typescript` | Type checking |
+| `tailwindcss`, `postcss`, `autoprefixer` | CSS processing |
+| `eslint`, `typescript-eslint` | Linting |
+| `@tailwindcss/typography` | Prose styling plugin |
+
+## Customization
+
+- **Resume PDF** - Place your resume at `public/resume.pdf` so the "Download Resume" and "View Resume" buttons work.
+- **Profile image** - Update the `PROFILE_IMAGE` URL in `src/components/Hero.tsx`.
+- **Projects** - Edit the `projects` array in `src/components/Projects.tsx`.
+- **Social links** - Update URLs in `Hero.tsx`, `Profiles.tsx`, and `Contact.tsx`.
+- **Theme colors** - Modify CSS variables in `src/index.css` under `.dark` and `.light`.
 
 ## Deployment
 
-This site is deployed on Vercel. Any push to the main branch will trigger a new deployment.
+Deployed on [Vercel](https://vercel.com). Any push to `main` triggers an automatic deployment.
+
+To deploy manually:
+
+```bash
+npm run build        # outputs to dist/
+npx vercel           # deploy with Vercel CLI
+# or serve dist/ with any static host
+```
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+MIT
 
 ## Contact
 
-Feel free to reach out if you have any questions or would like to connect:
-
 - Email: aditya75871@gmail.com
-- LinkedIn: https://www.linkedin.com/in/r-aditya-subramanyam/
-- GitHub: https://github.com/Aditya1914
-- Twitter: https://x.com/adityaleo1411
+- LinkedIn: [r-aditya-subramanyam](https://www.linkedin.com/in/r-aditya-subramanyam/)
+- GitHub: [Aditya1914](https://github.com/Aditya1914)
+- Twitter: [@builds_Aditya](https://x.com/builds_Aditya)
