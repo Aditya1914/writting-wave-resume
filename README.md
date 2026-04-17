@@ -4,7 +4,7 @@ A modern, responsive portfolio website built with React, TypeScript, Vite, and T
 
 ## Live Demo
 
-[writting-wave-resume.vercel.app](https://writting-wave-resume.vercel.app/)
+[portfolio-aditya-subramanyam.vercel.app](https://portfolio-aditya-subramanyam.vercel.app/)
 
 ## Features
 
@@ -74,19 +74,20 @@ npm run dev
 ## Project Structure
 
 ```
+├── .cursor/rules/           # AI-assisted editing rules
 ├── public/                  # Static assets (favicon, robots.txt)
 ├── src/
-│   ├── assets/              # Images and media
 │   ├── components/
-│   │   ├── ui/              # shadcn/ui primitives (button, card, dialog, etc.)
+│   │   ├── ui/              # shadcn/ui primitives (toast, tooltip)
 │   │   ├── Hero.tsx         # Hero section with typing animation
-│   │   ├── Navigation.tsx   # Sticky nav with theme toggle
-│   │   ├── TechStack.tsx    # Tech categories with carousel
-│   │   ├── TechCarousel.tsx # Animated tech badge carousel
-│   │   ├── Projects.tsx     # Project grid with filtering & canvas bg
-│   │   ├── SideProjects.tsx # Shopify side project section
-│   │   ├── Profiles.tsx     # LeetCode, GitHub, LinkedIn profiles
+│   │   ├── Navigation.tsx   # Floating pill nav with theme toggle
+│   │   ├── TechStack.tsx    # Infinite marquee tech strips
+│   │   ├── Experience.tsx   # Work experience timeline
+│   │   ├── Projects.tsx     # Project cards with 3D tilt
+│   │   ├── Profiles.tsx     # GitHub & LeetCode profiles
 │   │   ├── Contact.tsx      # Contact form + info
+│   │   ├── IntroAnimation.tsx # Hexagon 'A' monogram intro
+│   │   ├── ScrollProgress.tsx # Scroll progress bar
 │   │   ├── ThemeProvider.tsx # Dark/light theme context
 │   │   ├── TypingAnimation.tsx
 │   │   └── CyclingText.tsx
@@ -116,10 +117,8 @@ npm run dev
 | `react-router-dom` | Client-side routing |
 | `framer-motion` | Animations and transitions |
 | `tailwind-merge`, `clsx`, `class-variance-authority` | Utility class management |
-| `lucide-react`, `react-icons`, `phosphor-react` | Icons |
+| `lucide-react`, `react-icons` | Icons |
 | `sonner`, `@radix-ui/react-toast` | Toast notifications |
-| `react-hook-form`, `@hookform/resolvers`, `zod` | Form handling and validation |
-| `embla-carousel-react` | Carousel component |
 | `tailwindcss-animate` | Tailwind animation utilities |
 | `@radix-ui/*` | Accessible UI primitives (shadcn/ui) |
 
