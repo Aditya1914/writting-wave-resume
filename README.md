@@ -2,9 +2,9 @@
 
 A modern, responsive portfolio website built with React, TypeScript, Vite, and Tailwind CSS. Features a dark/light theme, interactive canvas animations, and a polished neumorphic design system.
 
-## Live Demo
+## Live 
 
-[writting-wave-resume.vercel.app](https://writting-wave-resume.vercel.app/)
+[portfolio_Aditya](https://portfolio-aditya-subramanyam.vercel.app/)
 
 ## Features
 
