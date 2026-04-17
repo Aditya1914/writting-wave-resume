@@ -1,171 +1,153 @@
-import { useState } from 'react';
-import { Mail, Phone, ChevronDown } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { Mail, Phone, ChevronDown, Send, Loader2, CheckCircle } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { motion } from 'framer-motion';
+
+type FormState = 'idle' | 'sending' | 'success' | 'error';
 
 export const Contact = () => {
   const [isHovered, setIsHovered] = useState(false);
   const [isMobilePhoneExpanded, setIsMobilePhoneExpanded] = useState(false);
   const isMobile = useIsMobile();
+  const formRef = useRef<HTMLFormElement>(null);
+  const [formState, setFormState] = useState<FormState>('idle');
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
-  const handlePhoneInteraction = () => {
-    if (isMobile) {
-      setIsMobilePhoneExpanded(!isMobilePhoneExpanded);
-    } else {
-      setIsHovered(!isHovered);
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormState('sending');
+    try {
+      const mailtoLink = `mailto:aditya75871@gmail.com?subject=Portfolio Contact from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`)}`;
+      window.open(mailtoLink, '_self');
+      setFormState('success');
+      setFormData({ name: '', email: '', message: '' });
+      setTimeout(() => setFormState('idle'), 3000);
+    } catch {
+      setFormState('error');
+      setTimeout(() => setFormState('idle'), 3000);
     }
   };
 
   return (
-    <section id="contact" className="py-12 sm:py-16 lg:py-20 relative">
+    <section id="contact" className="py-10 sm:py-14 relative">
       <div className="container mx-auto px-4 sm:px-6">
-        {/* Section Header */}
-        <div className="text-center mb-12 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold gradient-text mb-3 sm:mb-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-6 sm:mb-8"
+        >
+          <h2 className="text-xl sm:text-2xl lg:text-3xl font-heading font-bold gradient-text mb-2">
             Get In Touch
           </h2>
-          <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto px-4">
+          <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto">
             Ready to collaborate? Let's discuss your next project
           </p>
-        </div>
+        </motion.div>
 
-        {/* Contact Options */}
-        <div className="max-w-2xl mx-auto">
-          <div className="glass-card p-6 sm:p-8 rounded-xl sm:rounded-2xl touch-spacing">
-            <div className="space-y-4 sm:space-y-6">
-              {/* Email Contact */}
-              <a
-                href="mailto:aditya75871@gmail.com"
-                className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl hover:bg-muted/20 transition-all duration-300 group min-h-[60px] touch-spacing"
-              >
-                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r from-primary to-accent rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h3 className="font-semibold group-hover:gradient-text transition-all duration-300 text-sm sm:text-base">Email</h3>
-                  <p className="text-muted-foreground text-xs sm:text-sm truncate">aditya75871@gmail.com</p>
-                </div>
-              </a>
+        <div className="max-w-3xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-4">
+          {/* Contact Info */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-2"
+          >
+            <div className="glass-card p-4 rounded-xl h-full">
+              <h3 className="text-sm font-bold mb-4 gradient-text">Contact Info</h3>
+              <div className="space-y-2">
+                <a href="mailto:aditya75871@gmail.com"
+                  className="flex items-center gap-2.5 p-2.5 rounded-lg hover:bg-muted/20 transition-all group">
+                  <div className="w-8 h-8 bg-foreground rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Mail className="w-3.5 h-3.5 text-background" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-medium text-xs group-hover:text-primary transition-colors">Email</p>
+                    <p className="text-muted-foreground text-[10px] truncate">aditya75871@gmail.com</p>
+                  </div>
+                </a>
 
-              {/* Phone Contact */}
-              <div className="relative">
-                <div 
-                  className="relative"
+                <div
                   onMouseEnter={() => !isMobile && setIsHovered(true)}
                   onMouseLeave={() => !isMobile && setIsHovered(false)}
                 >
-                  <div 
-                    className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl hover:bg-muted/20 transition-all duration-300 group cursor-pointer min-h-[60px] touch-spacing"
-                    onClick={handlePhoneInteraction}
+                  <div
+                    className="flex items-center gap-2.5 p-2.5 rounded-lg hover:bg-muted/20 transition-all group cursor-pointer"
+                    onClick={() => isMobile && setIsMobilePhoneExpanded(!isMobilePhoneExpanded)}
+                    role="button" tabIndex={0}
                   >
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r from-accent to-primary rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
-                      <Phone className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                    <div className="w-8 h-8 bg-foreground rounded-lg flex items-center justify-center flex-shrink-0">
+                      <Phone className="w-3.5 h-3.5 text-background" />
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-semibold group-hover:gradient-text transition-all duration-300 text-sm sm:text-base">Phone</h3>
-                      <p className="text-muted-foreground text-xs sm:text-sm">
-                        {isMobilePhoneExpanded && isMobile ? '+91 7569051904' : 'Tap to reveal number'}
+                    <div className="min-w-0 flex-1">
+                      <p className="font-medium text-xs group-hover:text-primary transition-colors">Phone</p>
+                      <p className="text-muted-foreground text-[10px]">
+                        {(isMobilePhoneExpanded && isMobile) || isHovered ? '+91 7569051904' : 'Tap to reveal'}
                       </p>
                     </div>
-                    <ChevronDown className={`w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 flex-shrink-0 ${
-                      (isHovered && !isMobile) || (isMobilePhoneExpanded && isMobile) ? 'rotate-180' : ''
-                    }`} />
+                    <ChevronDown className={`w-3 h-3 transition-transform duration-300 ${isHovered || isMobilePhoneExpanded ? 'rotate-180' : ''}`} />
                   </div>
-
-                  {/* Desktop Hover Menu */}
-                  {!isMobile && (
-                    <div className={`absolute top-full left-0 right-0 mt-2 transition-all duration-300 z-50 ${
-                      isHovered ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-2'
-                    }`}>
-                      <div className="backdrop-blur-xl border border-primary/20 rounded-xl p-4 sm:p-6" style={{
-                        background: 'hsl(0 0% 8% / 0.95)',
-                        borderColor: 'hsl(0 0% 20% / 0.3)',
-                        boxShadow: '0 8px 32px hsl(0 0% 2% / 0.4), inset 0 1px 0 hsl(0 0% 15% / 0.1)'
-                      }}>
-                        <div className="space-y-3 sm:space-y-4">
-                          <div className="text-center">
-                            <h4 className="font-semibold mb-2 text-sm sm:text-base text-foreground">Contact Information</h4>
-                            <div className="space-y-2">
-                              <a 
-                                href="tel:+917569051904"
-                                className="flex items-center justify-center gap-2 p-2 sm:p-3 rounded-lg hover:bg-primary/10 transition-all duration-300 text-sm sm:text-base text-foreground"
-                              >
-                                <Phone className="w-3 h-3 sm:w-4 sm:h-4" />
-                                <span>+91 7569051904</span>
-                              </a>
-                              <p className="text-xs sm:text-sm text-muted-foreground">
-                                Available Mon-Fri, 9AM-6PM IST
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+                  {(isHovered || (isMobile && isMobilePhoneExpanded)) && (
+                    <div className="mt-1 mx-2 p-2 rounded-lg border border-border/30 bg-card/80 text-center">
+                      <a href="tel:+917569051904" className="text-xs hover:text-primary transition-colors">+91 7569051904</a>
+                      <p className="text-[10px] text-muted-foreground mt-0.5">Mon-Fri, 9AM-6PM IST</p>
                     </div>
                   )}
                 </div>
+              </div>
+            </div>
+          </motion.div>
 
-                {/* Mobile Expanded Info */}
-                {isMobile && isMobilePhoneExpanded && (
-                  <div className="mt-3 p-4 backdrop-blur-xl border border-primary/20 rounded-xl" style={{
-                    background: 'hsl(0 0% 8% / 0.95)',
-                    borderColor: 'hsl(0 0% 20% / 0.3)',
-                    boxShadow: '0 4px 16px hsl(0 0% 2% / 0.3), inset 0 1px 0 hsl(0 0% 15% / 0.1)'
-                  }}>
-                    <div className="text-center space-y-3">
-                      <h4 className="font-semibold text-sm text-foreground">Contact Information</h4>
-                      <a 
-                        href="tel:+917569051904"
-                        className="flex items-center justify-center gap-2 p-3 rounded-lg hover:bg-primary/10 transition-all duration-300 text-sm text-foreground"
-                      >
-                        <Phone className="w-4 h-4" />
-                        <span>+91 7569051904</span>
-                      </a>
-                      <p className="text-xs text-muted-foreground">
-                        Available Mon-Fri, 9AM-6PM IST
-                      </p>
-                    </div>
+          {/* Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="lg:col-span-3"
+          >
+            <div className="glass-card p-4 rounded-xl">
+              <h3 className="text-sm font-bold mb-4 gradient-text">Send a Message</h3>
+              <form ref={formRef} onSubmit={handleSubmit} className="space-y-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label htmlFor="contact-name" className="block text-[10px] font-medium mb-1 text-foreground">Name</label>
+                    <input id="contact-name" type="text" required value={formData.name}
+                      onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                      className="w-full px-3 py-2 rounded-lg bg-muted/30 border border-border/50 text-foreground placeholder:text-muted-foreground/40 focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all text-xs"
+                      placeholder="Your name" />
                   </div>
-                )}
-              </div>
-
-              {/* Additional Info */}
-              <div className="text-center pt-4 sm:pt-6 border-t border-border/50">
-                <p className="text-muted-foreground mb-3 sm:mb-4 text-sm sm:text-base px-2">
-                  Prefer a quick chat? Schedule a call or drop me a message!
-                </p>
-                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
-                  <button 
-                    className="btn-sleek-primary px-5 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base min-h-[44px] font-semibold"
-                    onClick={(e) => e.preventDefault()}
-                  >
-                    Schedule Call
-                  </button>
-                  <button 
-                    className="btn-sleek-glass px-5 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base min-h-[44px] font-semibold"
-                    onClick={(e) => e.preventDefault()}
-                  >
-                    Send Message
-                  </button>
+                  <div>
+                    <label htmlFor="contact-email" className="block text-[10px] font-medium mb-1 text-foreground">Email</label>
+                    <input id="contact-email" type="email" required value={formData.email}
+                      onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                      className="w-full px-3 py-2 rounded-lg bg-muted/30 border border-border/50 text-foreground placeholder:text-muted-foreground/40 focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all text-xs"
+                      placeholder="your@email.com" />
+                  </div>
                 </div>
-              </div>
+                <div>
+                  <label htmlFor="contact-message" className="block text-[10px] font-medium mb-1 text-foreground">Message</label>
+                  <textarea id="contact-message" required rows={4} value={formData.message}
+                    onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
+                    className="w-full px-3 py-2 rounded-lg bg-muted/30 border border-border/50 text-foreground placeholder:text-muted-foreground/40 focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all resize-none text-xs"
+                    placeholder="Tell me about your project..." />
+                </div>
+                <button type="submit" disabled={formState === 'sending'}
+                  className="btn-sleek-primary w-full px-4 py-2 text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-60">
+                  {formState === 'sending' && <Loader2 className="w-3 h-3 animate-spin" />}
+                  {formState === 'success' && <CheckCircle className="w-3 h-3" />}
+                  {formState === 'idle' && <Send className="w-3 h-3" />}
+                  {formState === 'error' && <Send className="w-3 h-3" />}
+                  {formState === 'idle' && 'Send Message'}
+                  {formState === 'sending' && 'Opening mail...'}
+                  {formState === 'success' && 'Sent!'}
+                  {formState === 'error' && 'Try again'}
+                </button>
+              </form>
             </div>
-          </div>
-        </div>
-
-        {/* Contact Status - Available for both mobile and desktop */}
-        <div className="mt-8 text-center">
-          <div className="glass-card p-4 rounded-xl max-w-sm mx-auto">
-            <h4 className="text-sm font-semibold mb-2 gradient-text">Quick Connect</h4>
-            <div className="grid grid-cols-2 gap-3 text-xs">
-              <div>
-                <div className="font-bold text-primary">Email</div>
-                <div className="text-muted-foreground">Best way</div>
-              </div>
-              <div>
-                <div className="font-bold text-accent">Response</div>
-                <div className="text-muted-foreground">Within 24h</div>
-              </div>
-            </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

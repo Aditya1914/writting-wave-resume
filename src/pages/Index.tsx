@@ -1,113 +1,110 @@
+import { useEffect, useRef, useState, useCallback } from 'react';
 import { Navigation } from '@/components/Navigation';
 import { Hero } from '@/components/Hero';
+import { IntroAnimation } from '@/components/IntroAnimation';
 import { TechStack } from '@/components/TechStack';
 import { Projects } from '@/components/Projects';
-import { SideProjects } from '@/components/SideProjects';
+import { Experience } from '@/components/Experience';
 import { Profiles } from '@/components/Profiles';
 import { Contact } from '@/components/Contact';
+import { ScrollProgress } from '@/components/ScrollProgress';
+import { Github, Linkedin, Twitter } from 'lucide-react';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 const Index = () => {
+  const spotlightRef = useRef<HTMLDivElement>(null);
+  const isMobile = useIsMobile();
+  const [introComplete, setIntroComplete] = useState(false);
+  const handleIntroComplete = useCallback(() => setIntroComplete(true), []);
+
+  useEffect(() => {
+    if (isMobile) return;
+    const el = spotlightRef.current;
+    if (!el) return;
+
+    const handleMouse = (e: MouseEvent) => {
+      el.style.left = `${e.clientX}px`;
+      el.style.top = `${e.clientY}px`;
+      el.style.opacity = '1';
+    };
+    const handleLeave = () => { el.style.opacity = '0'; };
+
+    window.addEventListener('mousemove', handleMouse, { passive: true });
+    document.addEventListener('mouseleave', handleLeave);
+    return () => {
+      window.removeEventListener('mousemove', handleMouse);
+      document.removeEventListener('mouseleave', handleLeave);
+    };
+  }, [isMobile]);
+
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen noise-overlay">
+      {!introComplete && <IntroAnimation onComplete={handleIntroComplete} />}
+
+      <a href="#home"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-lg">
+        Skip to content
+      </a>
+
+      <ScrollProgress />
+      {!isMobile && <div ref={spotlightRef} className="cursor-spotlight opacity-0" />}
+
       <Navigation />
-      
-      <div className="pt-16 sm:pt-20">
+
+      <main className="pt-14 sm:pt-16">
         <div className="screen-container">
-          {/* Hero Section */}
-          <section id="home">
-            <Hero />
+          <section id="home" aria-label="Introduction">
+            <Hero introComplete={introComplete} />
           </section>
 
-          {/* Tech Stack Section */}
-          <section id="tech">
+          <section id="tech" aria-label="Tech Stack">
             <TechStack />
           </section>
 
-          {/* Projects Section */}
-          <section id="projects">
+          <section id="experience" aria-label="Work Experience">
+            <Experience />
+          </section>
+
+          <section id="projects" aria-label="Projects">
             <Projects />
           </section>
 
-          {/* Side Projects Section */}
-          <section id="side-projects">
-            <SideProjects />
-          </section>
-
-          {/* Profiles Section */}
-          <section id="profiles" className="pt-8 sm:pt-12">
+          <section id="profiles" aria-label="Professional Profiles">
             <Profiles />
           </section>
 
-          {/* Contact Section */}
           <Contact />
 
-          {/* Footer */}
-          <footer className="py-12 sm:py-16 border-t border-border/30 bg-gradient-to-b from-transparent to-neuro-shadow-dark/20">
+          {/* Compact Footer */}
+          <footer className="py-6 border-t border-border/20" role="contentinfo">
             <div className="container mx-auto px-4 sm:px-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 mb-12 sm:mb-16">
-                {/* Left Section - CTA */}
-                <div className="text-center md:text-left">
-                  <div className="mb-6 sm:mb-8">
-                    <h3 className="text-2xl sm:text-3xl font-heading font-bold gradient-text mb-2 sm:mb-3">Ready to Start Something Amazing?</h3>
-                    <p className="text-muted-foreground text-base sm:text-lg">Let's turn your ideas into reality</p>
-                  </div>
-                  
-                  <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center md:justify-start">
-                    <a
-                      href="mailto:aditya75871@gmail.com"
-                      className="btn-sleek-primary px-5 sm:px-6 py-2.5 sm:py-3 text-center text-sm sm:text-base min-h-[44px] flex items-center justify-center font-semibold"
-                    >
-                      Start a Project
-                    </a>
-                    <a
-                      href="#resume-view"
-                      className="btn-sleek-glass px-5 sm:px-6 py-2.5 sm:py-3 text-center text-sm sm:text-base min-h-[44px] flex items-center justify-center font-semibold"
-                      onClick={(e) => e.preventDefault()}
-                    >
-                      View Resume
-                    </a>
-                  </div>
-                </div>
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p className="text-[11px] text-muted-foreground/60">
+                  &copy; {new Date().getFullYear()} R Aditya Subramanyam
+                </p>
 
-                {/* Right Section - Feedback */}
-                <div className="text-center md:text-right">
-                  <div className="mb-6 sm:mb-8">
-                    <h3 className="text-2xl sm:text-3xl font-heading font-bold gradient-text mb-2 sm:mb-3">Love the Design?</h3>
-                    <p className="text-muted-foreground text-base sm:text-lg">Share your thoughts about this portfolio</p>
-                  </div>
-                  
-                  <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center md:justify-end">
-                    <a
-                      href="mailto:aditya75871@gmail.com?subject=Portfolio Feedback"
-                      className="btn-sleek-glass px-5 sm:px-6 py-2.5 sm:py-3 text-center text-sm sm:text-base min-h-[44px] flex items-center justify-center font-semibold"
-                    >
-                      Send Feedback
+                <div className="flex items-center gap-3">
+                  <a href="/resume.pdf" target="_blank" rel="noopener noreferrer"
+                    className="text-[11px] text-muted-foreground/60 hover:text-primary transition-colors">
+                    Resume
+                  </a>
+                  <span className="text-muted-foreground/20">|</span>
+                  {[
+                    { icon: Github, href: "https://github.com/Aditya1914", label: "GitHub" },
+                    { icon: Linkedin, href: "https://www.linkedin.com/in/r-aditya-subramanyam/", label: "LinkedIn" },
+                    { icon: Twitter, href: "https://x.com/builds_Aditya", label: "Twitter" },
+                  ].map(({ icon: Icon, href, label }) => (
+                    <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                      className="text-muted-foreground/40 hover:text-primary transition-colors" aria-label={label}>
+                      <Icon className="w-3 h-3" />
                     </a>
-                  </div>
-                </div>
-              </div>
-              
-              {/* Explorer Section */}
-              <div className="text-center relative">
-                <div className="glass-card p-6 sm:p-8 md:p-12 rounded-2xl sm:rounded-3xl mb-6 sm:mb-8 relative overflow-hidden">
-                  <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-heading font-black gradient-text tracking-wider opacity-90 leading-none relative z-10">
-                    EXPLORER
-                  </h2>
-                  
-                  {/* Gentle Shine Sweep Effect */}
-                  <div className="absolute inset-0 shine-sweep"></div>
-                  
-                  <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-accent/10 rounded-2xl sm:rounded-3xl blur-3xl"></div>
-                </div>
-                
-                <div className="text-xs sm:text-sm text-muted-foreground/70 px-4">
-                  <p>&copy; 2025 R Aditya Subramanyam. Crafted with passion and modern technologies.</p>
+                  ))}
                 </div>
               </div>
             </div>
           </footer>
         </div>
-      </div>
+      </main>
     </div>
   );
 };

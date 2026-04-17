@@ -1,0 +1,59 @@
+---
+description: Project architecture, stack, and conventions for Aditya's portfolio
+alwaysApply: true
+---
+
+# Portfolio Project Overview
+
+Single-page React portfolio for R Aditya Subramanyam, deployed on Vercel.
+
+## Stack
+
+- **React 18** + TypeScript, built with **Vite 5** (SWC)
+- **Tailwind CSS 3** with CSS custom properties for theming (monochrome black/white)
+- **Framer Motion** for layout animations
+- **shadcn/ui** primitives (only toast + tooltip retained; add more via `npx shadcn-ui@latest add <component>`)
+- **Lucide React** + **React Icons** for icons
+
+## Architecture
+
+```
+src/
+  App.tsx              ← Router, ThemeProvider, TooltipProvider wrapper
+  pages/Index.tsx      ← Main page: assembles all sections + footer
+  pages/NotFound.tsx   ← 404 page
+  components/
+    Hero.tsx           ← Profile image, name typing animation, cycling designations, social links
+    TechStack.tsx      ← Infinite marquee strips with category-colored dots
+    Experience.tsx     ← Work experience timeline (companies + roles)
+    Projects.tsx       ← Project cards with 3D tilt effect
+    Profiles.tsx       ← GitHub & LeetCode cards with animated counters
+    Contact.tsx        ← Contact info + mailto form
+    Navigation.tsx     ← Floating pill nav, mobile bottom sheet, theme toggle
+    IntroAnimation.tsx ← Full-screen hexagon "A" monogram intro + HexLogo export
+    ScrollProgress.tsx ← Thin scroll progress bar
+    ThemeProvider.tsx   ← Dark/light/system theme context
+    TypingAnimation.tsx ← Character-by-character typing effect
+    CyclingText.tsx     ← Loops through text strings using TypingAnimation
+    ui/                ← shadcn primitives (toast, toaster, sonner, tooltip only)
+  hooks/use-mobile.tsx ← useIsMobile responsive hook
+  hooks/use-toast.ts   ← Toast state management
+  lib/utils.ts         ← cn() utility (clsx + tailwind-merge)
+  index.css            ← Global styles, CSS variables, keyframes, component classes
+```
+
+## Styling Conventions
+
+- Monochrome theme: `--primary` is foreground color, no accent hues
+- Use CSS variable references: `hsl(var(--foreground))`, `bg-muted/40`, etc.
+- Component classes defined in `index.css` `@layer components`: `glass-card`, `neuro-card`, `btn-sleek-primary`, `gradient-text`, `project-card`, `screen-container`
+- Text sizes are intentionally small/compact (text-xs, text-sm) for a premium aesthetic
+- Always use `viewport={{ once: true }}` on Framer Motion whileInView animations
+
+## Key Links
+
+- GitHub: https://github.com/Aditya1914
+- Twitter: https://x.com/builds_Aditya
+- LeetCode: https://leetcode.com/u/adityaleo1411/
+- Email: aditya75871@gmail.com
+- Deployed: https://writting-wave-resume.vercel.app/

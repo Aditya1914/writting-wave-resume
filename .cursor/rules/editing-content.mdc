@@ -1,0 +1,86 @@
+---
+description: How to add/edit portfolio content — projects, skills, experience, profiles, personal info
+globs: src/components/*.tsx
+alwaysApply: false
+---
+
+# Editing Portfolio Content
+
+All data lives as simple arrays at the top of each component file. No centralized data layer.
+
+## Add/Edit Experience → `src/components/Experience.tsx`
+
+The `experience` array holds companies, each with a `roles` array. To add a new company:
+
+```typescript
+{
+  company: "Company Name",
+  type: "Full-time",           // or "Internship", "Contract", etc.
+  totalDuration: "1 yr 2 mos",
+  location: "City, Country",
+  roles: [
+    {
+      title: "Role Title",
+      period: "Jan 2026 – Present",
+      duration: "4 mos",
+      location: "Remote",       // optional, omit if same as company
+      bullets: [
+        "Accomplishment or responsibility",
+      ],
+      skills: ["Python", "FastAPI"],  // optional
+    },
+  ],
+}
+```
+
+To add a new role at an existing company, push to that company's `roles` array (newest first). The timeline dots and connector lines render automatically.
+
+## Add a Project → `src/components/Projects.tsx`
+
+Add an object to the `projects` array (order = display order):
+
+```typescript
+{
+  id: 4,  // increment from last
+  title: "Project Name",
+  description: "One-line description.",
+  image: "https://images.unsplash.com/photo-XXXX?w=600&h=400&fit=crop",
+  technologies: ["React", "TypeScript"],
+  githubUrl: "https://github.com/Aditya1914/repo",  // or null
+  liveUrl: "https://example.com",                     // or null
+}
+```
+
+## Add a Skill → `src/components/TechStack.tsx`
+
+Add to `allTech` array. Use existing categories: `lang`, `fe`, `be`, `ai`, `tools`.
+
+```typescript
+{ name: "Kubernetes", cat: "tools" }
+```
+
+To add a new category: add to `allTech`, add a color in `catColors`, and add a legend entry.
+
+## Edit Designations → `src/components/Hero.tsx`
+
+Find the `CyclingText texts={[...]}` prop and edit the string array.
+
+## Add a Profile → `src/components/Profiles.tsx`
+
+Add to the `profiles` array. Import the icon from `react-icons/si`. Update the grid: change `sm:grid-cols-2` to `sm:grid-cols-3` for 3 items.
+
+## Edit Social Links
+
+Two locations:
+1. **Hero section**: `src/components/Hero.tsx` — icon buttons under the name
+2. **Footer**: `src/pages/Index.tsx` — small icons in the footer row
+
+## Edit Contact Info → `src/components/Contact.tsx`
+
+Email and phone are hardcoded inline. Search for `aditya75871@gmail.com` and `7569051904`.
+
+## Edit Personal Info → `src/components/Hero.tsx`
+
+- Name: search for `"R Aditya Subramanyam"`
+- Profile image: `PROFILE_IMAGE` constant (uses GitHub avatar URL)
+- Description paragraph: the `<p>` inside the `showContent` block
