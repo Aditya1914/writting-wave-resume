@@ -30,7 +30,7 @@ const projects: Project[] = [
     image: "https://images.unsplash.com/photo-1545239351-ef35f43d514b?w=600&h=400&fit=crop",
     technologies: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
     githubUrl: "https://github.com/Aditya1914/writting-wave-resume",
-    liveUrl: "https://writting-wave-resume.vercel.app/",
+    liveUrl: "https://portfolio-aditya-subramanyam.vercel.app/",
   },
   {
     id: 3,
@@ -140,7 +140,7 @@ export const Projects = () => {
                         {project.liveUrl && (
                           <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground hover:text-primary transition-colors">
-                            <ExternalLink className="w-3 h-3" /> Live Demo
+                            <ExternalLink className="w-3 h-3" /> Live
                           </a>
                         )}
                       </div>
