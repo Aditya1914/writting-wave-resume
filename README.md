@@ -2,7 +2,7 @@
 
 A modern, responsive portfolio website built with React, TypeScript, Vite, and Tailwind CSS. Features a dark/light theme, interactive canvas animations, and a polished neumorphic design system.
 
-## Live Demo
+## Live 
 
 [portfolio-aditya-subramanyam.vercel.app](https://portfolio-aditya-subramanyam.vercel.app/)
 
