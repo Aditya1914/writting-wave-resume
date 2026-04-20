@@ -16,6 +16,15 @@ interface Project {
 const projects: Project[] = [
   {
     id: 1,
+    title: "RetainSight",
+    description: "Predictive analytics platform that analyzes customer behavior, identifies churn risk, and recommends data-driven retention strategies with dollar-value ROI estimates.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
+    technologies: ["Python", "Streamlit", "Scikit-learn", "SQLite", "Plotly", "Pandas"],
+    githubUrl: "https://github.com/Aditya1914/RetainSight",
+    liveUrl: "https://retainsight.streamlit.app/",
+  },
+  {
+    id: 2,
     title: "Credit Card Fraud Detection",
     description: "Machine learning model for detecting fraudulent credit card transactions using classification algorithms, deployed as an interactive Streamlit dashboard.",
     image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=400&fit=crop",
@@ -24,7 +33,7 @@ const projects: Project[] = [
     liveUrl: "https://credit-card-fraud-detection-kebatmr5hk8lkhkk7iwd3e.streamlit.app/",
   },
   {
-    id: 2,
+    id: 3,
     title: "Portfolio Website",
     description: "Modern developer portfolio built with React, TypeScript, and Tailwind CSS. Features aurora backgrounds, infinite marquee tech stack, animated counters, and a compact premium design.",
     image: "https://images.unsplash.com/photo-1545239351-ef35f43d514b?w=600&h=400&fit=crop",
@@ -33,7 +42,7 @@ const projects: Project[] = [
     liveUrl: "https://portfolio-aditya-subramanyam.vercel.app/",
   },
   {
-    id: 3,
+    id: 4,
     title: "Sorting Visualizer",
     description: "Interactive tool visualizing 6 sorting algorithms with real-time animations and complexity analysis.",
     image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&h=400&fit=crop",
